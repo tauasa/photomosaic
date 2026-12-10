@@ -36,6 +36,9 @@ mvn clean package           # build a fat jar
 java -jar target/photomosaic.jar
 ```
 
+Run the tests with `mvn test`. GitHub Actions runs them, and builds the fat jar, on every
+pull request and every push to `main`.
+
 Requires JDK 17+. JavaFX is pulled in by Maven, so no separate SDK install is needed. The **Local files** source needs no setup at all — click *“Add tiles from Local files”*, point it at a folder, and go. The Google Photos and Postgres sources need the one-time setup below.
 
 ---
