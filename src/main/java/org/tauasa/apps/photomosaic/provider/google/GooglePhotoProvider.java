@@ -36,7 +36,6 @@ public final class GooglePhotoProvider implements PhotoProvider {
 
     private final PhotoStore store;
     private final Consumer<String> browser; // opens a URL in the user's browser
-    private Credential credential;           // cached after first sign-in
 
     public GooglePhotoProvider(PhotoStore store, Consumer<String> browser) {
         this.store = store;
@@ -67,9 +66,9 @@ public final class GooglePhotoProvider implements PhotoProvider {
         store.init();
 
         progress.status("Signing in to Google\u2026");
-        if (credential == null) {
-            credential = new GoogleAuth().authorize(clientSecret, new File(home, "tokens"));
-        }
+        // Every time, as a sign-in can stop working while the app is open. It's only asked of the
+        // user when the saved one doesn't work.
+        Credential credential = new GoogleAuth().authorize(clientSecret, new File(home, "tokens"));
 
         PhotosPickerClient picker = new PhotosPickerClient(credential);
         PhotosPickerClient.PickingSession session = picker.createSession();

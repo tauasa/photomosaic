@@ -78,7 +78,7 @@ copies are tiny.)
 4. Create an **OAuth client ID** of type **Desktop app** and download the JSON.
 5. Save it as `~/.photomosaic/client_secret.json`.
 
-The requested scope is read-only (`photospicker.mediaitems readonly`); the refresh token is cached under `~/.photomosaic/tokens` so you consent only once. Google handles sign-in in your browser — no password is entered into the app.
+The requested scope is read-only (`photospicker.mediaitems readonly`); the refresh token is cached under `~/.photomosaic/tokens` so you consent once, and again only if Google stops accepting it. While the OAuth consent screen's status is *Testing*, Google expires it after 7 days. Google handles sign-in in your browser — no password is entered into the app.
 
 ### Postgres setup (one-time)
 
