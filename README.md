@@ -2,11 +2,14 @@
 
 A JavaFX desktop app that builds **photomosaics** — recreating a target image out of a grid of smaller photos. Tile images are supplied through a pluggable **`PhotoProvider`**; the default implementation picks them from your **local filesystem**. Tiles are scaled with **Thumbnailator**; **TwelveMonkeys ImageIO** widens the range of source formats the app can decode.
 
+1. Select an image & tiles
 ![Target image](target.png)
+2. Create a mosaic
 ![Mosaic image](mosaic.png)
+3. Compare target & mosaic
 ![Compare image](compare.png)
+4. Zoom in to see details
 ![Zoom image](zoom.png)
-
 ---
 
 ## What it does
@@ -143,7 +146,7 @@ resources/org/tauasa/apps/photomosaic
 
 ## Look & feel
 
-The desktop UI shares the PWA's **"tesserae"** identity: a darkroom-ink workspace, two accent colours (ceramic vermilion + glass teal) used sparingly, numbered section chips, a gradient *Generate* button, mono numeric readouts, and a transparency-checker preview.
+The desktop UI uses a **"tesserae"** identity: a darkroom-ink workspace, two accent colours (ceramic vermilion + glass teal) used sparingly, numbered section chips, a gradient *Generate* button, mono numeric readouts, and a transparency-checker preview.
 
 It's all driven by `theme.css` (JavaFX CSS) plus two bundled open-source typefaces — **Archivo** for display/body and **JetBrains Mono** for data — both under the SIL Open Font License (see `resources/.../fonts/OFL-*.txt`). `Theme.loadFonts()` registers them at startup, and the CSS falls back to system fonts if a face is ever unavailable.
 
