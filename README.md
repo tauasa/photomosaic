@@ -5,6 +5,7 @@ A JavaFX desktop app that builds **photomosaics** — recreating a target image 
 ![Target image](target.png)
 ![Mosaic image](mosaic.png)
 ![Compare image](compare.png)
+![Zoom image](zoom.png)
 
 ---
 
