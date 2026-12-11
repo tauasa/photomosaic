@@ -177,6 +177,22 @@
 .scroll-bar .increment-button, .scroll-bar .decrement-button,
 .scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-background-color: transparent; -fx-padding: 0; }
 
+/* ---- compare divider ---- */
+.compare-line {
+    -fx-background-color: pm-paper;
+    -fx-min-width: 2; -fx-max-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 6, 0.2, 0, 0);
+}
+.compare-grip {
+    -fx-background-color: pm-paper;
+    -fx-background-radius: 99;
+    -fx-min-width: 32; -fx-min-height: 32;
+    -fx-max-width: 32; -fx-max-height: 32;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 8, 0.2, 0, 1);
+}
+
+.compare-arrows { -fx-fill: pm-ink; }
+
 /* ---- separators ---- */
 .separator .line { -fx-border-color: pm-line; -fx-border-width: 1 0 0 0; }
 
