@@ -4,6 +4,7 @@ A JavaFX desktop app that builds **photomosaics** — recreating a target image 
 
 ![Target image](target.png)
 ![Mosaic image](mosaic.png)
+![Compare image](compare.png)
 
 ---
 
@@ -12,7 +13,8 @@ A JavaFX desktop app that builds **photomosaics** — recreating a target image 
 1. Pick a **target image** (the picture you want to recreate).
 2. Gather **tile images** from a `PhotoProvider` — a **local folder**, your **Google Photos**, or photos you **previously saved to Postgres**.
 3. Tune the grid (columns × rows, cell size, colour blend, anti-repeat).
-4. **Generate** and **save** the mosaic as PNG/JPEG.
+4. **Generate** the mosaic, then drag the divider on the **Compare** tab to see the original against it.
+5. **Save** the mosaic as PNG/JPEG.
 
 ---
 
@@ -104,6 +106,7 @@ Implement `PhotoProvider`, then register it in `PhotomosaicApp`'s `providers` li
 org.tauasa.apps.photomosaic
 ├── Launcher                  plain main() → starts JavaFX cleanly from a fat jar
 ├── PhotomosaicApp            the JavaFX UI; registers PhotoProviders
+├── CompareView               original | mosaic, with a draggable divider
 ├── Theme                     loads bundled fonts + applies the stylesheet
 ├── mosaic
 │   ├── ColorAnalysis         average colour (pixel sum) + Thumbnailator resize

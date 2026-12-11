@@ -79,9 +79,12 @@ public class PhotomosaicApp extends Application {
     // views
     private final ImageView targetView = new ImageView();
     private final ImageView mosaicView = new ImageView();
+    private final CompareView compareView = new CompareView();
     private TabPane tabPane;
+    private Tab compareTab;
     private ScrollPane targetScroll;
     private ScrollPane mosaicScroll;
+    private ScrollPane compareScroll;
     private final Label status = new Label("Choose a target image to begin.");
     private final ProgressBar progress = new ProgressBar(0);
 
@@ -116,7 +119,7 @@ public class PhotomosaicApp extends Application {
         root.setCenter(buildPreview());
         root.setBottom(buildStatusBar());
 
-        Scene scene = new Scene(root, 1060, 760);
+        Scene scene = new Scene(root, 1060, 800);
         Theme.apply(scene);
         // Reliable zoom shortcuts: menu accelerators for '=' / '-' don't always fire
         // (notably on macOS), so handle the key events directly as well.
@@ -128,7 +131,7 @@ public class PhotomosaicApp extends Application {
 
     // ---- UI construction ---------------------------------------------------
 
-    private static final String PROJECT_URL = "https://tauasa.org/photomosaic";
+    private static final String PROJECT_URL = "https://github.com/tauasa/photomosaic";
 
     private MenuBar buildMenuBar() {
         MenuItem exitItem = new MenuItem("Exit");
@@ -158,10 +161,8 @@ public class PhotomosaicApp extends Application {
         Menu helpMenu = new Menu("Help");
         helpMenu.getItems().add(aboutItem);
 
-        MenuBar menuBar = new MenuBar(fileMenu, editMenu, viewMenu, helpMenu);
-        // On macOS this hands the menu to the system bar; harmless elsewhere.
-        menuBar.setUseSystemMenuBar(true);
-        return menuBar;
+        // Stays in the window on every platform, rather than the macOS system bar.
+        return new MenuBar(fileMenu, editMenu, viewMenu, helpMenu);
     }
 
     private void clearTiles() {
@@ -284,7 +285,10 @@ public class PhotomosaicApp extends Application {
         mosaicScroll = wrapScroll(mosaicView);
         Tab t1 = new Tab("Target", targetScroll);
         Tab t2 = new Tab("Mosaic", mosaicScroll);
-        tabPane = new TabPane(t1, t2);
+        compareScroll = wrapScroll(compareView);
+        compareTab = new Tab("Compare", compareScroll);
+        compareTab.setDisable(true); // until there's a mosaic to compare
+        tabPane = new TabPane(t1, t2, compareTab);
         tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         return tabPane;
     }
@@ -421,19 +425,28 @@ public class PhotomosaicApp extends Application {
             return;
         }
 
+        // Held here because another target can be chosen while this one is being built.
+        BufferedImage target = targetImage;
+        Image targetFx = targetView.getImage();
         Task<BufferedImage> task = new Task<>() {
             @Override
             protected BufferedImage call() {
                 updateMessage("Building mosaic\u2026");
-                return engine.generate(targetImage, library, cfg,
+                return engine.generate(target, library, cfg,
                         (done, total) -> updateProgress(done, total));
             }
         };
         runTask(task, () -> {
             mosaicImage = task.getValue();
-            mosaicView.setImage(toFx(mosaicImage));
-            tabPane.getSelectionModel().select(1); // show the Mosaic tab
-            Platform.runLater(() -> fitToView(mosaicView, mosaicScroll));
+            Image mosaicFx = toFx(mosaicImage);
+            mosaicView.setImage(mosaicFx);
+            compareView.show(targetFx, mosaicFx);
+            compareTab.setDisable(false);
+            tabPane.getSelectionModel().select(compareTab);
+            Platform.runLater(() -> {
+                fitToView(mosaicView, mosaicScroll);
+                fitToView(compareView.sizingView(), compareScroll);
+            });
             saveBtn.setDisable(false);
             status.setText("Mosaic ready: " + cfg.outputWidth() + "\u00d7" + cfg.outputHeight()
                     + " px from " + library.size() + " tiles.");
@@ -517,16 +530,20 @@ public class PhotomosaicApp extends Application {
     private static final double MIN_ZOOM = 0.05;
     private static final double MAX_ZOOM = 8.0;
 
-    private boolean mosaicActive() {
-        return tabPane.getSelectionModel().getSelectedIndex() == 1;
-    }
-
     private ImageView activeView() {
-        return mosaicActive() ? mosaicView : targetView;
+        return switch (tabPane.getSelectionModel().getSelectedIndex()) {
+            case 1 -> mosaicView;
+            case 2 -> compareView.sizingView();
+            default -> targetView;
+        };
     }
 
     private ScrollPane activeScroll() {
-        return mosaicActive() ? mosaicScroll : targetScroll;
+        return switch (tabPane.getSelectionModel().getSelectedIndex()) {
+            case 1 -> mosaicScroll;
+            case 2 -> compareScroll;
+            default -> targetScroll;
+        };
     }
 
     private void zoomBy(double factor) {
@@ -628,7 +645,7 @@ public class PhotomosaicApp extends Application {
         return new VBox(4, row, slider);
     }
 
-    private static ScrollPane wrapScroll(ImageView view) {
+    private static ScrollPane wrapScroll(Node view) {
         ScrollPane sp = new ScrollPane(view);
         sp.getStyleClass().add("canvas-wrap");
         sp.setPannable(true);
