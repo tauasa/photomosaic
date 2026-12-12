@@ -42,8 +42,15 @@ mvn clean package           # build a fat jar
 java -jar target/photomosaic.jar
 ```
 
-Run the tests with `mvn test`. GitHub Actions runs them, and builds the fat jar, on every
-pull request and every push to `main`.
+Run the tests with `mvn test`. The Postgres tests skip unless `PHOTOMOSAIC_TEST_DB_URL` names a database they can use, so give them a throwaway one:
+
+```bash
+docker run -d --rm --name photomosaic-test-db -e POSTGRES_PASSWORD=test -p 127.0.0.1:55432:5432 postgres:16
+export PHOTOMOSAIC_TEST_DB_URL="jdbc:postgresql://127.0.0.1:55432/postgres?user=postgres&password=test"
+```
+
+GitHub Actions runs them, with its own database, and builds the fat jar on every pull request
+and every push to `main`.
 
 Requires JDK 17+. JavaFX is pulled in by Maven, so no separate SDK install is needed. The **Local files** source needs no setup at all — click *“Add tiles from Local files”*, point it at a folder, and go. The Google Photos and Postgres sources need the one-time setup below.
 
@@ -69,7 +76,7 @@ Three providers ship today:
 
 - **Local files** (`LocalPhotoProvider`) — folder chooser; every image becomes a tile. Use `new LocalPhotoProvider(true)` to recurse into sub-folders.
 - **Google Photos** (`GooglePhotoProvider`) — opens Google's photo picker; each pick is downloaded at tile size and **saved to Postgres**, then used as a tile.
-- **Saved (Postgres)** (`PostgresPhotoProvider`) — reloads a previously saved collection (or all of them) straight from the database, no network needed.
+- **Saved (Postgres)** (`PostgresPhotoProvider`) — reloads a previously saved collection (or all of them) straight from the database, no network needed. Its **Delete…** button deletes one saved collection.
 
 ### Why Google picks are stored as image bytes
 

@@ -47,13 +47,7 @@ The app connects to Google over an encrypted connection. It doesn't encrypt the 
 I don't hold any of your data, so you can delete all of it yourself:
 
 - **Photos in memory:** close the app. **Edit → Clear Tiles** removes the tile photos sooner.
-- **Saved Google photos:** the app has no delete button for these yet. Delete them from the `tile_photo` table in your database. This removes one collection:
-
-  ```sql
-  DELETE FROM tile_photo WHERE collection = 'your collection name';
-  ```
-
-  To remove every saved photo, run `DELETE FROM tile_photo;`. Any database backups keep their own copies.
+- **Saved Google photos:** click **Add tiles from Saved (Postgres)**, choose a collection and click **Delete…**. To remove every saved photo at once, run `DELETE FROM tile_photo;` in your database. Any database backups keep their own copies.
 - **Google sign-in:** delete the `.photomosaic/tokens` folder in your home folder, then remove the app's access in your [Google Account connections](https://myaccount.google.com/connections).
 - **Saved mosaics:** delete the image files.
 
