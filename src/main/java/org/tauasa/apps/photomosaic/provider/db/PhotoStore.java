@@ -103,6 +103,21 @@ public final class PhotoStore {
         return out;
     }
 
+    /**
+     * Delete every photo in one collection and return how many went. Deleting all collections
+     * at once isn't offered, so a blank name is refused rather than read as "everything".
+     */
+    public int delete(String collection) throws SQLException {
+        if (collection == null || collection.isBlank()) {
+            throw new IllegalArgumentException("no collection named");
+        }
+        try (Connection c = connect();
+             PreparedStatement ps = c.prepareStatement("DELETE FROM tile_photo WHERE collection = ?")) {
+            ps.setString(1, collection);
+            return ps.executeUpdate();
+        }
+    }
+
     /** Build a reference for an already-saved row. */
     public PhotoRef ref(String id, String filename) {
         return new StoredPhotoRef(this, id, filename);
