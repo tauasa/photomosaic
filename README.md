@@ -3,7 +3,7 @@
 A JavaFX desktop app that builds **photomosaics** — recreating a target image out of a grid of smaller photos. Tile images are supplied through a pluggable **`PhotoProvider`**; the default implementation picks them from your **local filesystem**. Tiles are scaled with **Thumbnailator**; **TwelveMonkeys ImageIO** widens the range of source formats the app can decode.
 
 ![Compare image](compare.png)
-![Zoom image](zoom.png)
+
 ---
 
 ## What it does
