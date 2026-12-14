@@ -113,6 +113,8 @@ org.tauasa.apps.photomosaic
 ├── PhotomosaicApp            the JavaFX UI; registers PhotoProviders
 ├── CompareView               original | mosaic, with a draggable divider
 ├── Theme                     loads bundled fonts + applies the stylesheet
+├── AboutDialog               Help › About, laid out like the PWA's
+├── AppIcon                   window icon, and the Dock icon on macOS
 ├── mosaic
 │   ├── ColorAnalysis         average colour (pixel sum) + Thumbnailator resize
 │   ├── Tile                  a source image + its colour signature + cached render
@@ -140,6 +142,8 @@ org.tauasa.apps.photomosaic
 resources/org/tauasa/apps/photomosaic
 ├── theme.css                 "tesserae" dark theme (matches the PWA)
 ├── checker.png               transparency checker behind the preview
+├── app.properties            the version, filled in from pom.xml at build time
+├── icons/                    app icon, 16–512 px (the PWA's, with rounded corners)
 └── fonts/                    Archivo + JetBrains Mono (SIL OFL, bundled)
 ```
 
@@ -166,6 +170,10 @@ Imported photos are downscaled to a small per-tile "master" (capped at the maxim
 - **k-d tree** over tile signatures (linear scan is fine for hundreds of tiles, less so for 10k+).
 - Multiple **sub-cell samples** per tile for edge-aware placement.
 - More `PhotoProvider`s (cloud albums, a URL list, a stock-photo API).
+
+## Versions
+
+The version is `<version>` in `pom.xml`; the About dialog reads it from the build. The web app ([tauasa/photomosaic-pwa](https://github.com/tauasa/photomosaic-pwa)) shows the same version in its About dialog, from `APP_VERSION` in its `app.js`. Change that too when you change this one.
 
 ---
 `org.tauasa.apps.photomosaic` · MIT License · Tauasa Timoteo

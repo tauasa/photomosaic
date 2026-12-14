@@ -125,6 +125,7 @@ public class PhotomosaicApp extends Application {
         scene.addEventFilter(KeyEvent.KEY_PRESSED, this::handleZoomKeys);
         stage.setScene(scene);
         stage.setTitle("Photomosaic \u2014 org.tauasa.apps.photomosaic");
+        AppIcon.apply(stage);
         stage.show();
     }
 

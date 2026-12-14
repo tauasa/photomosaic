@@ -49,7 +49,7 @@ final class AboutDialog {
         root.getStyleClass().add("about-pane");
         root.setAlignment(Pos.TOP_CENTER);
 
-        URL iconUrl = AboutDialog.class.getResource("icon-192.png");
+        URL iconUrl = AboutDialog.class.getResource(AppIcon.DIR + "icon-128.png");
         if (iconUrl != null) {
             ImageView icon = new ImageView(new Image(iconUrl.toExternalForm()));
             icon.setFitWidth(56);
