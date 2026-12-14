@@ -32,7 +32,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Control;
-import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
@@ -114,7 +113,7 @@ public class PhotomosaicApp extends Application {
         mosaicView.setFitWidth(640);
 
         BorderPane root = new BorderPane();
-        root.setTop(buildMenuBar());
+        root.setTop(buildMenuBar(stage));
         root.setLeft(buildControls(stage));
         root.setCenter(buildPreview());
         root.setBottom(buildStatusBar());
@@ -131,10 +130,7 @@ public class PhotomosaicApp extends Application {
 
     // ---- UI construction ---------------------------------------------------
 
-    private static final String PROJECT_URL = "https://github.com/tauasa/photomosaic";
-    private static final String AUTHOR_URL = "https://tauasa.org/";
-
-    private MenuBar buildMenuBar() {
+    private MenuBar buildMenuBar(Stage stage) {
         MenuItem exitItem = new MenuItem("Exit");
         exitItem.setOnAction(e -> Platform.exit());
         Menu fileMenu = new Menu("File");
@@ -158,7 +154,7 @@ public class PhotomosaicApp extends Application {
         viewMenu.getItems().addAll(zoomIn, zoomOut, zoomFit);
 
         MenuItem aboutItem = new MenuItem("About");
-        aboutItem.setOnAction(e -> showAbout());
+        aboutItem.setOnAction(e -> AboutDialog.show(stage, getHostServices()));
         Menu helpMenu = new Menu("Help");
         helpMenu.getItems().add(aboutItem);
 
@@ -189,31 +185,6 @@ public class PhotomosaicApp extends Application {
         });
     }
 
-    private void showAbout() {
-        Hyperlink link = new Hyperlink(PROJECT_URL);
-        // HostServices opens the user's default browser without pulling in AWT Desktop.
-        link.setOnAction(e -> getHostServices().showDocument(PROJECT_URL));
-        link.setPadding(Insets.EMPTY);
-
-        Hyperlink copyright = new Hyperlink("\u00A9 2026 Tauasa Timoteo");
-        copyright.setOnAction(e -> getHostServices().showDocument(AUTHOR_URL));
-        copyright.setPadding(Insets.EMPTY);
-        HBox copyrightLine = new HBox(copyright, new Label(". Released under the MIT License."));
-        copyrightLine.setAlignment(Pos.BASELINE_LEFT);
-
-        VBox content = new VBox(6,
-                new Label("A JavaFX photomosaic generator."),
-                copyrightLine,
-                link);
-        content.setPadding(new Insets(4));
-
-        Alert about = new Alert(Alert.AlertType.INFORMATION);
-        about.setTitle("About Photomosaic");
-        about.setHeaderText("Photomosaic 1.0.2");
-        about.getDialogPane().setContent(content);
-        Theme.apply(about.getDialogPane());
-        about.showAndWait();
-    }
 
     private VBox buildControls(Stage stage) {
         Button targetBtn = new Button("Choose target image\u2026");
