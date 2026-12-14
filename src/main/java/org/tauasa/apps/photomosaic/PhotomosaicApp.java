@@ -132,6 +132,7 @@ public class PhotomosaicApp extends Application {
     // ---- UI construction ---------------------------------------------------
 
     private static final String PROJECT_URL = "https://github.com/tauasa/photomosaic";
+    private static final String AUTHOR_URL = "https://tauasa.org/";
 
     private MenuBar buildMenuBar() {
         MenuItem exitItem = new MenuItem("Exit");
@@ -194,9 +195,15 @@ public class PhotomosaicApp extends Application {
         link.setOnAction(e -> getHostServices().showDocument(PROJECT_URL));
         link.setPadding(Insets.EMPTY);
 
+        Hyperlink copyright = new Hyperlink("\u00A9 2026 Tauasa Timoteo");
+        copyright.setOnAction(e -> getHostServices().showDocument(AUTHOR_URL));
+        copyright.setPadding(Insets.EMPTY);
+        HBox copyrightLine = new HBox(copyright, new Label(". Released under the MIT License."));
+        copyrightLine.setAlignment(Pos.BASELINE_LEFT);
+
         VBox content = new VBox(6,
                 new Label("A JavaFX photomosaic generator."),
-                new Label("\u00A9 2026 Tauasa Timoteo. Released under the MIT License."),
+                copyrightLine,
                 link);
         content.setPadding(new Insets(4));
 
