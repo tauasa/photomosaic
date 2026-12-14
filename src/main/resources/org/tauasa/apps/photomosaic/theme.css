@@ -233,3 +233,32 @@
 }
 .hyperlink:hover { -fx-underline: true; }
 .hyperlink:visited { -fx-text-fill: pm-teal; }
+
+/* ---- About (laid out like the web app's About dialog) ---- */
+.about-pane {
+    -fx-background-color: pm-panel;
+    -fx-padding: 22 22 18 22;
+    -fx-pref-width: 360;
+}
+.about-name {
+    -fx-font-family: "Archivo";
+    -fx-font-weight: bold;
+    -fx-font-size: 19px;
+    -fx-text-fill: pm-paper;
+}
+.about-version {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 12px;
+    -fx-text-fill: pm-teal;
+}
+.about-sub {
+    -fx-text-fill: pm-haze;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+}
+.about-links .hyperlink { -fx-text-fill: pm-paper; }
+.about-links .hyperlink:visited { -fx-text-fill: pm-paper; }
+.about-links .hyperlink:hover { -fx-text-fill: pm-teal; }
+.about-copy, .about-copy .label { -fx-font-size: 11px; -fx-text-fill: pm-haze; }
+.about-copy .hyperlink { -fx-font-size: 11px; -fx-text-fill: pm-teal; }
